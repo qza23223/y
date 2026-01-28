@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iOS Streamer</title>
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        video {
+            width: 100%;
+            height: 80%;
+            object-fit: contain;
+            background: #222;
+        }
+        button {
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007AFF; /* Apple Blue */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <video id="vid" autoplay playsinline muted></video>
+    <button onclick="startStream()">Start iOS Broadcast</button>
+
+    <script>
+        async function startStream() {
+            try {
+                // iOS requires 'getDisplayMedia' to be triggered by a user gesture
+                const stream = await navigator.mediaDevices.getDisplayMedia({
+                    video: true,
+                    audio: false
+                });
+                const video = document.getElementById('vid');
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Error: iOS requires you to select 'Start Broadcast' when prompted. " + err);
+            }
+        }
+    </script>
+</body>
+</html>
